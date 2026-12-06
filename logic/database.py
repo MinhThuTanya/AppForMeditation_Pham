@@ -1,15 +1,21 @@
 import os
 import sqlite3
+from contextlib import contextmanager
 from datetime import date, timedelta
 
 DB_PATH = "data/meditation.db"
 
 
+@contextmanager
 def get_connection(path=DB_PATH):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     conn = sqlite3.connect(path)
-    conn.execute("PRAGMA foreign_keys = ON")
-    return conn
+    try:
+        with conn:
+            conn.execute("PRAGMA foreign_keys = ON")
+            yield conn
+    finally:
+        conn.close()
 
 
 def init_db(path=DB_PATH):

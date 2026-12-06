@@ -13,24 +13,9 @@ sys.path.insert(0, APP_DIR)
 
 from kivy.utils import platform  # noqa: E402
 
-if platform == "ios":
-    # Пакет приложения на iOS доступен только для чтения: база данных и языковые
-    # файлы копируются в папку документов (проверяется при сборке на Mac).
-    import shutil
-    docs = os.path.expanduser("~/Documents/akii")
-    os.makedirs(docs, exist_ok=True)
-    if not os.path.isdir(os.path.join(docs, "locales")):
-        shutil.copytree(os.path.join(APP_DIR, "locales"), os.path.join(docs, "locales"))
-    from kivy.resources import resource_add_path
-    resource_add_path(APP_DIR)
-    os.chdir(docs)
-    for sub in ("assets",):
-        if not os.path.exists(sub):
-            os.symlink(os.path.join(APP_DIR, sub), sub)
-
 from kivy.config import Config  # noqa: E402
 
-if platform not in ("android", "ios"):
+if platform != "android":
     # На компьютере окно размером с телефон
     Config.set("graphics", "width", "400")
     Config.set("graphics", "height", "820")

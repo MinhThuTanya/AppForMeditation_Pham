@@ -37,7 +37,7 @@ class User(Base):
 
 
 class Identity(Base):
-    """Привязанный способ входа: google, vk, apple."""
+    """Привязанный способ входа: google, vk."""
     __tablename__ = "identities"
     id = Column(String(32), primary_key=True, default=new_id)
     user_id = Column(String(32), ForeignKey("users.id", ondelete="CASCADE"), index=True)

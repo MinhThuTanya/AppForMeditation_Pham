@@ -36,9 +36,9 @@ def deactivate(path=DB_PATH):
 # ---- Выбор платёжной системы по платформе ----
 
 def get_store(platform):
-    """android → RuStore Pay SDK, ios → StoreKit, иначе тестовый режим
+    """android → RuStore Pay SDK, иначе тестовый режим
     (запуск на компьютере во время разработки)."""
-    return {"android": "rustore", "ios": "appstore"}.get(platform, "test")
+    return "rustore" if platform == "android" else "test"
 
 
 def purchase(product_id, platform, path=DB_PATH, today=None):
@@ -51,7 +51,7 @@ def purchase(product_id, platform, path=DB_PATH, today=None):
         expires = (today + timedelta(days=PRODUCTS[product_id])).isoformat()
         activate(product_id, "TEST-" + today.strftime("%Y%m%d"), expires, path)
         return True
-    # Интеграция с RuStore Pay SDK (Pyjnius) и StoreKit (Pyobjus) —
+    # Интеграция с RuStore Pay SDK (Pyjnius) —
     # этап 9.3 плана разработки, проверяется на устройстве.
     raise NotImplementedError(f"Оплата через {store} подключается на этапе 9.3")
 

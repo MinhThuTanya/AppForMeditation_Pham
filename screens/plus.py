@@ -1,5 +1,5 @@
 """Экран подписки Akii Plus (F.13). На компьютере работает тестовый режим без оплаты;
-на телефоне оплата идёт через RuStore (Android) или App Store (iOS) — этап 9.3."""
+на телефоне оплата идёт через RuStore — этап 9.3."""
 from kivy.app import App
 from kivy.lang import Builder
 from kivy.properties import BooleanProperty, StringProperty
@@ -155,7 +155,7 @@ Builder.load_string('''
                 height: dp(36)
                 on_release: root.restore()
             Body:
-                text: app.t("plus_footer", app.lang) + ("\\n" + app.t("plus_test_mode", app.lang) if app.platform not in ("android", "ios") else "")
+                text: app.t("plus_footer", app.lang) + ("\\n" + app.t("plus_test_mode", app.lang) if app.platform != "android" else "")
                 halign: "center"
                 font_size: "11sp"
 ''')

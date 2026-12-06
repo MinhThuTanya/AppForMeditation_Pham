@@ -256,7 +256,8 @@ class PlayerScreen(MDScreen):
         self.mood_before = mood_before
         self.started = True
         sound = next(s for s in self.lib["sounds"] if s["id"] == self.sound)
-        self.music.load(self.item["file"], loop=True, volume=0.8)
+        if not self.music.load(self.item["file"], loop=True, volume=0.8):
+            self.music.load("assets/audio/practice.wav", loop=True, volume=0.5)
         if sound["file"] and sound["file"] != self.item["file"]:
             if not self.ambient.load(sound["file"], loop=True, volume=0.5):
                 App.get_running_app().toast(App.get_running_app().t("sound_missing")

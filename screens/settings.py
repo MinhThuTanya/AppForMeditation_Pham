@@ -138,8 +138,8 @@ Builder.load_string('''
                         on_release: app.go("plus")
                     Pill:
                         text: app.t("reset_test_sub", app.lang)
-                        height: dp(36) if app.platform not in ("android", "ios") and app.premium else 0
-                        opacity: 1 if app.platform not in ("android", "ios") and app.premium else 0
+                        height: dp(36) if app.platform != "android" and app.premium else 0
+                        opacity: 1 if app.platform != "android" and app.premium else 0
                         bg: 0, 0, 0, 0
                         fg: W.MUTED
                         on_release: root.reset_test_sub()

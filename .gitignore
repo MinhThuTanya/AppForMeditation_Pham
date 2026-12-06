@@ -19,6 +19,7 @@ data/*.sqlite
 # Аудио и временные файлы
 *.mp3
 *.wav
+!assets/audio/practice.wav
 *.log
 
 # IDE
@@ -33,6 +34,3 @@ Thumbs.db
 data/export/
 data/dreams/
 akii_server.db
-
-# Настройки Kivy, создаются при запуске
-akii.ini

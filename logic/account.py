@@ -9,7 +9,6 @@ from logic.database import get_connection, DB_PATH
 PROVIDERS = {
     "google": "https://accounts.google.com/o/oauth2/v2/auth",
     "vk": "https://id.vk.com/authorize",
-    "apple": "https://appleid.apple.com/auth/authorize",
 }
 REDIRECT_URI = "akii://auth/callback"
 SYNC_TABLES = {"moods": "date", "sessions": "date", "dreams": "date",
@@ -38,7 +37,7 @@ def build_auth_url(provider, client_id, challenge, state):
 
 def save_account(user_id, provider, email, display_name, path=DB_PATH):
     """Сохраняет сведения о входе. Токены хранятся не здесь,
-    а в Android Keystore или iOS Keychain."""
+    а в Android Keystore."""
     with get_connection(path) as conn:
         conn.execute(
             "UPDATE account SET user_id = ?, provider = ?, email = ?,"
@@ -93,8 +92,8 @@ import urllib.request
 
 SERVER_URL = "http://127.0.0.1:8000"   # адрес сервера; при публикации — HTTPS
 # client_id выдаются после регистрации приложения в кабинетах VK ID,
-# Google Cloud Console и Apple Developer (этап 9.4 плана)
-CLIENT_IDS = {"vk": "", "google": "", "apple": ""}
+# Google Cloud Console (этап 9.4 плана)
+CLIENT_IDS = {"vk": "", "google": ""}
 _token = None                          # токен доступа текущего сеанса
 
 
@@ -104,10 +103,8 @@ class ServerError(Exception):
 
 def available_providers(platform, region):
     """Кнопки экрана входа. В России — почта и VK ID (закон 406-ФЗ),
-    в других странах — ещё Google; на iOS — вход через Apple (правило 4.8)."""
+    в других странах — ещё Google."""
     providers = []
-    if platform == "ios":
-        providers.append("apple")
     if region != "ru":
         providers.append("google")
     providers.append("vk")
@@ -134,7 +131,7 @@ def _request(method, url_path, data=None, token=None, timeout=8):
 
 
 def store_token(token):
-    """На телефоне токен хранится в Android Keystore / iOS Keychain
+    """На телефоне токен хранится в Android Keystore
     (подключается на этапе 9.4); на компьютере — только в памяти сеанса."""
     global _token
     _token = token

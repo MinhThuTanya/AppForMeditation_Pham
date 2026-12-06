@@ -4,8 +4,8 @@ title = Akii
 package.name = akii
 package.domain = ru.akii
 source.dir = .
-source.include_exts = py,png,jpg,kv,json,ttf,otf,mp3,txt
-source.exclude_dirs = tests, server, tools, data, bin, .buildozer, venv, .venv, akii-ios
+source.include_exts = py,png,jpg,kv,json,ttf,otf,mp3,wav,txt
+source.exclude_dirs = tests, server, tools, data, bin, .buildozer, venv, .venv, курсовая, .idea, .git, .github
 version = 1.0
 requirements = python3,kivy==2.3.1,kivymd==2.0.0,materialyoucolor,materialshapes,pycairo,asynckivy,asyncgui,exceptiongroup,pillow,plyer,pyjnius,android
 icon.filename = assets/icons/icon_512.png
@@ -29,3 +29,4 @@ android.allow_backup = False
 [buildozer]
 log_level = 2
 warn_on_root = 1
+

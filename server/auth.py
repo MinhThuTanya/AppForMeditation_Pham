@@ -1,4 +1,4 @@
-"""Регистрация по почте, вход по паролю и через Google / VK ID / Apple (OAuth 2.0)."""
+"""Регистрация по почте, вход по паролю и через Google / VK ID (OAuth 2.0)."""
 import json
 import os
 import secrets
@@ -29,8 +29,6 @@ OAUTH = {
     "vk": {"token_url": "https://id.vk.com/oauth2/auth",
            "userinfo_url": "https://id.vk.com/oauth2/user_info",
            "client_id": os.environ.get("VK_CLIENT_ID", "")},
-    "apple": {"token_url": "https://appleid.apple.com/auth/token",
-              "client_id": os.environ.get("APPLE_CLIENT_ID", "")},
 }
 
 
@@ -150,9 +148,6 @@ def fetch_profile(provider, data: OAuthIn):
         fields["device_id"] = data.device_id or ""
     if provider == "google":
         fields["client_secret"] = os.environ.get("GOOGLE_CLIENT_SECRET", "")
-    if provider == "apple":
-        # Apple требует client_secret в виде JWT, подписанного ключом из Apple Developer
-        raise HTTPException(501, "Вход через Apple настраивается при публикации в App Store")
     tok = _post_form(cfg["token_url"], fields)
     if provider == "vk":
         info = _post_form(cfg["userinfo_url"], {"access_token": tok["access_token"],

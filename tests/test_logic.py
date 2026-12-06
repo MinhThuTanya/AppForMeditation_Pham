@@ -4,6 +4,7 @@ import os
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from datetime import date, timedelta
 
 from logic import database, stress, avatar, journal, billing, account, analytics
@@ -19,7 +20,7 @@ class LogicTest(unittest.TestCase):
         os.remove(self.db)
 
     def _session_on(self, day):
-        with sqlite3.connect(self.db) as c:
+        with closing(sqlite3.connect(self.db)) as c, c:
             c.execute("INSERT INTO sessions (duration, date) VALUES (10, ?)",
                       (day.isoformat(),))
 
@@ -75,7 +76,7 @@ class LogicTest(unittest.TestCase):
 
     def test_login_buttons_by_region(self):
         self.assertEqual(account.available_providers("android", "ru"), ["vk"])
-        self.assertEqual(account.available_providers("ios", "us"), ["apple", "google", "vk"])
+        self.assertEqual(account.available_providers("android", "us"), ["google", "vk"])
 
     def test_pkce(self):
         v, c = account.make_pkce()
@@ -86,7 +87,7 @@ class LogicTest(unittest.TestCase):
         """База первой версии (без новых полей) обновляется без потери данных."""
         fd, old = tempfile.mkstemp(suffix=".db")
         os.close(fd)
-        with sqlite3.connect(old) as c:
+        with closing(sqlite3.connect(old)) as c, c:
             c.execute("CREATE TABLE sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, mood_id INTEGER,"
                       " duration INTEGER NOT NULL, date TEXT NOT NULL, meditation_type TEXT,"
                       " voice TEXT, sound TEXT)")

@@ -87,13 +87,13 @@ class DreamsScreen(MDScreen):
         self.show_history()
 
     def toggle_record(self):
-        """Аудиозапись через Plyer работает на Android/iOS (нужно разрешение на микрофон)."""
+        """Аудиозапись через Plyer работает на Android (нужно разрешение на микрофон)."""
         app = App.get_running_app()
         try:
             from plyer import audio
         except ImportError:
             audio = None
-        if app.platform not in ("android", "ios") or audio is None:
+        if app.platform != "android" or audio is None:
             app.toast(app.t("rec_phone_only"))
             return
         if not self.recording:
